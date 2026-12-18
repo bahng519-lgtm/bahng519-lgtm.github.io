@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>방성진 | 1인 게임 개발자</title>
+  <meta name="description" content="Unity로 반려동물 아케이드 게임을 만드는 1인 개발자 방성진의 홈페이지입니다.">
+  <!-- 글꼴: 갈무리(픽셀 제목용), 프리텐다드(본문용) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top">방성진<span class="logo-dot">.dev</span></a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">메뉴 열기</span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="주요 메뉴">
+        <a href="#about">소개</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#guestbook">방명록</a>
+        <a href="#contact">연락하기</a>
+        <button class="theme-toggle" type="button" aria-label="어두운 화면으로 바꾸기">
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 첫 화면 -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <h1 class="hero-title">방성진</h1>
+        <p class="hero-sub">혼자서 게임을 만듭니다.</p>
+        <p class="hero-text">
+          Unity로 반려동물 사진을 픽셀 캐릭터로 바꿔 주는 아케이드 게임을 개발하고 있어요.
+          작은 예산으로, 기획부터 그래픽과 출시까지 직접 해 보는 중입니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">프로젝트 보기</a>
+          <a class="btn" href="https://github.com/bahng519-lgtm" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="stage" aria-label="걸어다니는 픽셀 강아지. 누르면 점프해요.">
+        <canvas id="pet-canvas"></canvas>
+        <p class="stage-caption">
+          강아지를 눌러 보세요. 쓰다듬은 횟수 <strong id="pet-count">0</strong>번
+        </p>
+      </div>
+    </section>
+
+    <!-- 소개 -->
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-text">
+          <h2 class="section-title">소개</h2>
+          <p>
+            안녕하세요, 방성진입니다. 모바일 게임을 혼자 만드는 개발자이고,
+            지금은 한국 시장을 겨냥한 반려동물 아케이드 게임에 가장 많은 시간을 쓰고 있어요.
+          </p>
+          <p>
+            게임 말고도 AI로 개인 맞춤 리포트를 만드는 웹 서비스와,
+            Python으로 주식 매매 전략을 검증하는 데이터 분석 프로젝트를 진행하고 있습니다.
+            만들고 싶은 것이 생기면 필요한 기술을 그때그때 배워서 직접 만들어 보는 편이에요.
+          </p>
+        </div>
+
+        <div class="status pixel-box" role="group" aria-label="상태창">
+          <p class="status-head">상태창</p>
+          <dl class="status-list">
+            <div><dt>직업</dt><dd>1인 모바일 게임 개발자</dd></div>
+            <div><dt>근거지</dt><dd>경남 창원</dd></div>
+            <div><dt>주 무기</dt><dd>Unity, C#</dd></div>
+            <div><dt>보조 무기</dt><dd>Python, HTML, CSS, JavaScript</dd></div>
+            <div><dt>특기</dt><dd>AI API 연동, 프롬프트 설계</dd></div>
+          </dl>
+          <div class="skill-bars">
+            <div class="skill">
+              <span class="skill-name">Unity</span>
+              <span class="bar" style="--level: 8"></span>
+            </div>
+            <div class="skill">
+              <span class="skill-name">Python</span>
+              <span class="bar" style="--level: 6"></span>
+            </div>
+            <div class="skill">
+              <span class="skill-name">웹</span>
+              <span class="bar" style="--level: 5"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 프로젝트 -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <h2 class="section-title">프로젝트</h2>
+
+        <div class="filters" role="group" aria-label="프로젝트 분야 고르기">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">전체</button>
+          <button type="button" class="filter" data-filter="game" aria-pressed="false">게임</button>
+          <button type="button" class="filter" data-filter="web" aria-pressed="false">웹 서비스</button>
+          <button type="button" class="filter" data-filter="data" aria-pressed="false">데이터 분석</button>
+        </div>
+
+        <ul class="project-list">
+          <li class="project" data-category="game">
+            <div class="project-main">
+              <p class="project-kind">게임</p>
+              <h3 class="project-title">펫 아케이드</h3>
+              <p class="project-desc">
+                반려동물 사진을 올리면 AI가 픽셀 아트 캐릭터로 바꿔 주고,
+                그 캐릭터로 아케이드 게임을 즐기는 모바일 게임입니다.
+                OpenAI API로 사진 변환을 붙였고, 32비트 감성의 한글 픽셀 폰트로 UI를 만들고 있어요.
+              </p>
+            </div>
+            <div class="project-meta">
+              <span class="status-badge is-live">개발 중</span>
+              <ul class="tags">
+                <li>Unity</li><li>C#</li><li>OpenAI API</li><li>TextMeshPro</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="project" data-category="web">
+            <div class="project-main">
+              <p class="project-kind">웹 서비스</p>
+              <h3 class="project-title">ORBIT, 나의 전체 지도</h3>
+              <p class="project-desc">
+                태어난 날짜와 시간으로 서양 점성술 차트를 계산하고,
+                AI가 성격, 연애, 직업 등 주제별 맞춤 리포트를 써 주는 서비스입니다.
+                주제마다 따로 설계한 프롬프트와, 무료와 유료 분량을 나눠 생성하는 구조를 만들었어요.
+              </p>
+            </div>
+            <div class="project-meta">
+              <span class="status-badge is-live">개발 중</span>
+              <ul class="tags">
+                <li>LLM API</li><li>프롬프트 설계</li><li>웹 디자인</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="project" data-category="data">
+            <div class="project-main">
+              <p class="project-kind">데이터 분석</p>
+              <h3 class="project-title">이동평균선 골든크로스 백테스트</h3>
+              <p class="project-desc">
+                골든크로스에 사고 데드크로스에 파는 전략이 실제로 돈이 되는지
+                코스피 대형주와 코인 데이터로 검증했습니다.
+                2020년 개인 투자자 급증 전후를 비교하고, 거래 비용을 넣으면 수익이 어디서 사라지는지 계산했어요.
+              </p>
+            </div>
+            <div class="project-meta">
+              <span class="status-badge">수업 프로젝트</span>
+              <ul class="tags">
+                <li>Python</li><li>pandas</li><li>시계열 분석</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <p class="empty-note" hidden>이 분야의 프로젝트는 아직 없어요.</p>
+      </div>
+    </section>
+
+    <!-- 방명록 -->
+    <section class="section" id="guestbook">
+      <div class="wrap guest-grid">
+        <div>
+          <h2 class="section-title">방명록</h2>
+          <p class="section-lead">
+            다녀가셨다면 한 줄 남겨 주세요. 남긴 글은 이 브라우저에만 저장돼요.
+          </p>
+          <form class="guest-form pixel-box" id="guest-form" novalidate>
+            <label for="guest-name">이름</label>
+            <input id="guest-name" name="name" type="text" maxlength="20" autocomplete="nickname" required>
+
+            <label for="guest-message">남길 말</label>
+            <textarea id="guest-message" name="message" rows="3" maxlength="200" required></textarea>
+            <p class="form-hint"><span id="char-count">0</span> / 200자</p>
+
+            <p class="form-error" id="form-error" role="alert"></p>
+            <button class="btn btn-primary" type="submit">남기기</button>
+          </form>
+        </div>
+
+        <div>
+          <ul class="guest-list" id="guest-list" aria-live="polite"></ul>
+          <p class="guest-empty" id="guest-empty">아직 남긴 글이 없어요. 첫 번째 방문자가 되어 주세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 연락하기 -->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <h2 class="section-title">연락하기</h2>
+        <p class="section-lead">같이 게임을 만들거나, 피드백을 주고 싶다면 편하게 연락 주세요.</p>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label">이메일</span>
+            <a href="mailto:your-email@example.com">your-email@example.com</a>
+            <button class="copy-btn" type="button" data-copy="your-email@example.com">복사</button>
+          </li>
+          <li>
+            <span class="contact-label">GitHub</span>
+            <a href="https://github.com/bahng519-lgtm" target="_blank" rel="noopener">github.com/bahng519-lgtm</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> 방성진. HTML, CSS, JavaScript로 직접 만들었어요.</p>
+      <a href="#top" class="to-top">맨 위로</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
